@@ -44,7 +44,7 @@
     </div>
 
     <!-- Our real screens from below, one after another (2026-12-06, user). -->
-    <div class="phone slides" aria-hidden="true" id="heroPhone"><div class="dots" id="heroDots"></div></div>
+    <div class="hero-mocks" aria-hidden="true" id="heroPhone"><div class="dots" id="heroDots"></div></div>
   </div>
 
   <div class="wrap" id="features">
@@ -251,7 +251,7 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('.anim-box').forEach(el => io.observe(el));
 
-  // Hero phone: chats → meetings → board → agent, with a soft slide between them.
+  // Hero: the cards from below (chats → meetings → board → agent), one after another.
   const phone = document.getElementById('heroPhone'), dots = document.getElementById('heroDots');
   const slides = [...document.querySelectorAll('#features .feature .mock')].slice(0, 4).map((m, i) => {
     const c = m.cloneNode(true);

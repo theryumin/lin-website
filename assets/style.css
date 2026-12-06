@@ -253,17 +253,17 @@ footer .sp { margin-left: auto; }
 nav.top .links .nav-btn { background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 999px; }
 nav.top .links .nav-btn:hover { opacity: .9; }
 
-/* Hero phone = our screens from below, sliding (2026-12-06) */
-.phone.slides { padding: 0; }
-.phone.slides .slide { position: absolute; inset: 52px 0 0 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; min-height: 0; max-width: none;
+/* Hero = the cards from below, one after another, no phone frame (2026-12-06, user) */
+.hero-mocks { position: relative; width: min(460px, 100%); margin: 0 auto; height: 420px; }
+.hero-mocks .slide { position: absolute; left: 0; right: 0; top: 0; height: 380px; margin: 0;
   opacity: 0; transform: translateX(40px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
-.phone.slides .slide.on { opacity: 1; transform: none; }
-.phone.slides .slide.out { opacity: 0; transform: translateX(-40px); }
-.phone.slides .dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 6px; z-index: 3; }
-.phone.slides .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: width .3s, background .3s; }
-.phone.slides .dots i.on { width: 18px; border-radius: 3px; background: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .phone.slides .slide { transition: none; } }
-.phone.slides .voice .dur { white-space: nowrap; }
+.hero-mocks .slide.on { opacity: 1; transform: none; }
+.hero-mocks .slide.out { opacity: 0; transform: translateX(-40px); }
+.hero-mocks .dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; }
+.hero-mocks .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: width .3s, background .3s; }
+.hero-mocks .dots i.on { width: 18px; border-radius: 3px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .hero-mocks .slide { transition: none; } }
+.hero-mocks .voice .dur { white-space: nowrap; }
 @media (max-width: 560px) {
   nav.top .links { gap: 12px; font-size: 14px; }
   nav.top .links .nav-btn { padding: 7px 12px; }
