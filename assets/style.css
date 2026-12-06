@@ -58,7 +58,7 @@ nav.top .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .light-mark { display: none; } :root:not([data-theme="light"]) .brand .dark-mark { display: block; } }
 :root[data-theme="dark"] .brand .light-mark { display: none; }
 :root[data-theme="dark"] .brand .dark-mark { display: block; }
-nav.top .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
+nav.top .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500; }
 nav.top .links a { text-decoration: none; color: var(--muted); }
 nav.top .links a:hover { color: var(--text); }
 @media (max-width: 560px) { nav.top .links .hide-sm { display: none; } }
@@ -248,3 +248,23 @@ footer .sp { margin-left: auto; }
 @keyframes ring { to { stroke-dashoffset: 0; } }
 .vnote .vtime { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; font-size: 11px; font-weight: 700; color: #fff;
   background: rgba(0,0,0,.35); padding: 1px 8px; border-radius: 999px; }
+
+/* Top nav: Log in + Sign up (2026-12-06) */
+nav.top .links .nav-btn { background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 999px; }
+nav.top .links .nav-btn:hover { opacity: .9; }
+
+/* Hero phone = our screens from below, sliding (2026-12-06) */
+.phone.slides { padding: 0; }
+.phone.slides .slide { position: absolute; inset: 52px 0 0 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; min-height: 0; max-width: none;
+  opacity: 0; transform: translateX(40px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
+.phone.slides .slide.on { opacity: 1; transform: none; }
+.phone.slides .slide.out { opacity: 0; transform: translateX(-40px); }
+.phone.slides .dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 6px; z-index: 3; }
+.phone.slides .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: width .3s, background .3s; }
+.phone.slides .dots i.on { width: 18px; border-radius: 3px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .phone.slides .slide { transition: none; } }
+.phone.slides .voice .dur { white-space: nowrap; }
+@media (max-width: 560px) {
+  nav.top .links { gap: 12px; font-size: 14px; }
+  nav.top .links .nav-btn { padding: 7px 12px; }
+}

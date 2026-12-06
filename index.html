@@ -22,8 +22,9 @@
     <a class="brand" href="./"><img class="light-mark" src="assets/mark-dark.png" alt=""><img class="dark-mark" src="assets/mark-white.png" alt="">Lin</a>
     <div class="links">
       <a href="#features" class="hide-sm">Features</a>
-      <a href="privacy/">Privacy</a>
-      <a href="support/">Support</a>
+      <a href="support/" class="hide-sm">Support</a>
+      <a href="https://app.lingbo.chat/">Log in</a>
+      <a class="nav-btn" href="https://app.lingbo.chat/?signup">Sign up</a>
     </div>
   </div>
 </nav>
@@ -31,7 +32,6 @@
 <main>
   <div class="wrap hero">
     <div>
-      <span class="eyebrow"><b></b> Coming soon to iPhone</span>
       <h1>Chats that <em>get things done.</em></h1>
       <p class="lead">Lin is a calm messenger for friends and teams. Chats and calls — plus a task board in every group, meeting transcripts that know who said what, and a personal AI agent.</p>
       <div class="cta">
@@ -43,22 +43,8 @@
       </div>
     </div>
 
-    <div class="phone" aria-hidden="true">
-      <div class="chat-head">
-        <div class="av c-grp">P</div>
-        <div><div class="t">Product Team</div><div class="s">5 members</div></div>
-      </div>
-      <div class="msgs">
-        <div class="m" style="animation-delay:.3s"><span class="who" style="color:#ED7389">Emma</span>Sprint review at 11 — who's presenting?</div>
-        <div class="m" style="animation-delay:1.1s"><span class="who" style="color:#FAA640">Lucas</span>I can take it 🙋‍♂️</div>
-        <div class="m react" style="animation-delay:1.9s"><span class="who" style="color:#599EF2">Noah</span>Invite links are live ✅</div>
-        <div class="m me" style="animation-delay:2.9s">Great work! Recording today's sync 🎙</div>
-        <div class="meeting-card" style="animation-delay:3.8s">
-          <div class="page"><b>Meeting recording</b>Emma: Release is on Friday<br>Noah: Invite links are ready<br>Lucas: I'll do the slides</div>
-          <div class="row"><span class="pdf">PDF</span><span>Meeting recording<span class="sub">Transcript · 14:02 · PDF</span></span></div>
-        </div>
-      </div>
-    </div>
+    <!-- Our real screens from below, one after another (2026-12-06, user). -->
+    <div class="phone slides" aria-hidden="true" id="heroPhone"><div class="dots" id="heroDots"></div></div>
   </div>
 
   <div class="wrap" id="features">
@@ -264,6 +250,30 @@
     }
   }, { threshold: 0.4 });
   document.querySelectorAll('.anim-box').forEach(el => io.observe(el));
+
+  // Hero phone: chats → meetings → board → agent, with a soft slide between them.
+  const phone = document.getElementById('heroPhone'), dots = document.getElementById('heroDots');
+  const slides = [...document.querySelectorAll('#features .feature .mock')].slice(0, 4).map((m, i) => {
+    const c = m.cloneNode(true);
+    c.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    c.classList.add('slide');
+    phone.insertBefore(c, dots);
+    const d = document.createElement('i'); dots.appendChild(d);
+    return [c, d];
+  });
+  let cur = -1;
+  function show(n) {
+    if (cur >= 0) { slides[cur][0].classList.remove('on'); slides[cur][0].classList.add('out'); slides[cur][1].classList.remove('on'); }
+    const prev = cur; cur = n;
+    const [el, d] = slides[cur];
+    el.classList.remove('out'); el.classList.add('on'); d.classList.add('on');
+    el.querySelectorAll('.anim, .m, .meeting-card').forEach(x => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
+    if (prev >= 0) setTimeout(() => slides[prev][0].classList.remove('out'), 700);
+  }
+  if (slides.length) {
+    show(0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => show((cur + 1) % slides.length), 6500);
+  }
 </script>
 </body>
 </html>
