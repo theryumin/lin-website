@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lin Messenger</title>
-<meta name="description" content="Lin is a calm messenger for friends and teams — chats and calls, a task board in every group, meeting transcripts and a personal AI agent.">
+<meta name="description" content="Lin is a calm messenger for friends and teams — chats, threads and calls, a personal AI agent, meeting notes, docs, task boards and team analytics.">
 <meta property="og:title" content="Lin — chats that get things done">
 <meta property="og:description" content="Chats and calls, a task board in every group, meeting transcripts and a personal AI agent.">
 <meta property="og:image" content="assets/og.png">
@@ -19,10 +19,8 @@
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img class="light-mark" src="assets/mark-dark.png" alt=""><img class="dark-mark" src="assets/mark-white.png" alt="">Lin</a>
+    <a class="brand" href="./"><img class="light-mark" src="assets/mark-dark.png" alt=""><img class="dark-mark" src="assets/mark-white.png" alt="">Lin<span class="tagline">Gather · Build · Operate</span></a>
     <div class="links">
-      <a href="#features" class="hide-sm">Features</a>
-      <a href="support/" class="hide-sm">Support</a>
       <a href="https://app.lingbo.chat/">Log in</a>
       <a class="nav-btn" href="https://app.lingbo.chat/?signup">Sign up</a>
     </div>
@@ -33,13 +31,16 @@
   <div class="wrap hero">
     <div>
       <h1>Chats that <em>get things done.</em></h1>
-      <p class="lead">Lin is a calm messenger for friends and teams. Chats and calls — plus a task board in every group, meeting transcripts that know who said what, and a personal AI agent.</p>
+      <p class="lead">Lin is a calm messenger for friends and teams. Chats, threads and calls — plus a personal AI agent, meeting notes, docs, a task board in every group and team analytics.</p>
       <div class="cta">
         <a class="btn" href="#features" aria-label="App Store — coming soon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.62c-.02-2.36 1.93-3.5 2.02-3.55-1.1-1.61-2.82-1.83-3.43-1.85-1.46-.15-2.85.86-3.59.86-.74 0-1.88-.84-3.09-.82-1.59.02-3.06.93-3.88 2.35-1.65 2.87-.42 7.12 1.19 9.45.79 1.14 1.72 2.42 2.95 2.37 1.18-.05 1.63-.77 3.06-.77 1.43 0 1.83.77 3.08.74 1.27-.02 2.08-1.16 2.86-2.31.9-1.32 1.27-2.6 1.29-2.67-.03-.01-2.47-.95-2.5-3.77zM14.02 5.69c.65-.79 1.09-1.89.97-2.99-.94.04-2.08.63-2.75 1.42-.6.7-1.13 1.82-.99 2.9 1.05.08 2.12-.53 2.77-1.33z"/></svg>
           <span class="two"><span class="soon">Coming soon on the</span>App Store</span>
         </a>
-        <a class="btn ghost" href="#features">See what it does</a>
+        <a class="btn" href="#features" aria-label="Mac App Store — coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4zM6 6v7h12V6zM2 16.5h20l-.6 1.8a1.5 1.5 0 0 1-1.42 1.02H4.02A1.5 1.5 0 0 1 2.6 18.3z"/></svg>
+          <span class="two"><span class="soon">Coming soon for</span>Mac</span>
+        </a>
       </div>
     </div>
 
@@ -48,40 +49,106 @@
   </div>
 
   <div class="wrap" id="features">
-    <!-- 1. Chats -->
+    <!-- 1. AI agent: calendar, then a task (2026-12-07, like onboarding v3) -->
     <div class="feature">
       <div class="mock anim-box" aria-hidden="true">
-        <div class="chat-head">
-          <div class="av c-emma">E</div>
-          <div><div class="t">Emma</div><div class="s" style="color:var(--green)">online</div></div>
+        <div class="agent-head"><span class="spark">✦</span>Assistant</div>
+        <div class="week anim" style="animation-delay:.1s">
+          <span><small>Mo</small>8</span><span class="on"><small>Tu</small>9</span><span><small>We</small>10</span><span><small>Th</small>11</span><span><small>Fr</small>12</span><span><small>Sa</small>13</span><span><small>Su</small>14</span>
+        </div>
+        <div class="msgs" style="padding-top:12px">
+          <div class="m me anim" style="animation-delay:.5s">What do I have tomorrow? Add a call with Noah after lunch.</div>
+        </div>
+        <div class="events anim" style="animation-delay:1.4s">
+          <div class="ev"><i style="background:#599EF2"></i><b>10:00</b>Team sync</div>
+          <div class="ev"><i style="background:#8C73F2"></i><b>14:30</b>Call with Noah</div>
         </div>
         <div class="msgs">
-          <div class="m anim" style="animation-delay:.2s">Dinner at 7?</div>
-          <div class="m me anim" style="animation-delay:1s">Yes! Booking a table 🍝</div>
-          <div class="m anim voice" style="animation-delay:1.8s"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="vbars" id="vbars"></span><span class="dur">0:12</span></div>
-          <div class="m anim" style="animation-delay:2.6s;padding:0;background:none">
-            <div class="vnote">
-              <img src="assets/av-girl.png" alt="">
-              <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57"/></svg>
-              <span class="vtime">0:08</span>
-            </div>
-          </div>
+          <div class="m me anim" style="animation-delay:2.6s">And a task for Lucas: release slides by Friday.</div>
         </div>
+        <div class="task-card anim" style="animation-delay:3.5s">
+          <span class="prio high">▮▮▮ High</span>
+          <b>Release slides</b>
+          <div class="foot"><span class="av sm c-lucas">L</span>Lucas<span class="due">Fri</span><span class="lbl">Backlog → In progress</span></div>
+        </div>
+        <span class="done-chip anim" style="animation-delay:4.4s">✓ Added to calendar and board</span>
       </div>
       <div>
-        <span class="tag">Chats & calls</span>
-        <h3>Everything a messenger should be. Nothing it shouldn't.</h3>
-        <p>Personal and group chats that stay fast and quiet. No ads, no clutter.</p>
+        <span class="tag">AI agent</span>
+        <h3>A personal agent that actually does things.</h3>
+        <p>Ask about your chats, groups and calendar. Ask it to schedule a call or create a task — and it does.</p>
         <ul>
-          <li>Voice and video calls, group video for up to 4</li>
-          <li>Voice messages, round video notes, photos and videos</li>
-          <li>Threads, replies, reactions with any emoji, forwarding</li>
-          <li>Filters for personal chats and groups</li>
+          <li>Reads your calendar only when you ask</li>
+          <li>Creates events and tasks, assigns people, sets due dates</li>
+          <li>Catches you up on unread chats and drafts replies</li>
+          <li>Your own — nobody else sees your conversations with it</li>
         </ul>
       </div>
     </div>
 
-    <!-- 2. Meetings -->
+    <!-- 2. Chats + threads -->
+    <div class="feature flip">
+      <div class="mock anim-box" aria-hidden="true">
+        <div class="chat-head">
+          <div class="av c-grp">D</div>
+          <div><div class="t">Design team</div><div class="s">Emma, Noah, Lucas</div></div>
+        </div>
+        <div class="msgs">
+          <div class="m anim" style="animation-delay:.2s"><span class="who" style="color:#ED7389">Emma</span>New onboarding is ready 🎉</div>
+          <div class="m anim voice" style="animation-delay:1s"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="vbars" id="vbars"></span><span class="dur">0:12</span></div>
+          <div class="m me anim" style="animation-delay:1.8s">Love it! Let's discuss in a thread</div>
+          <div class="thread-chip anim" style="animation-delay:2.5s"><span class="avs"><span class="av sm c-noah">N</span><span class="av sm c-lucas">L</span></span>2 replies ›</div>
+        </div>
+        <div class="thread anim" style="animation-delay:3.4s">
+          <div class="thread-h">Thread</div>
+          <div class="tl"><span class="av sm c-noah">N</span><span><b style="color:#599EF2">Noah</b>Shipping it on Friday</span></div>
+          <div class="tl"><span class="av sm c-lucas">L</span><span><b style="color:#FAA640">Lucas</b>I'll update the screenshots</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Chats & threads</span>
+        <h3>Everything a messenger should be. Nothing it shouldn't.</h3>
+        <p>Personal and group chats that stay fast and quiet. Side talks go into threads, so the main chat stays readable.</p>
+        <ul>
+          <li>Threads, replies, reactions with any emoji, forwarding</li>
+          <li>Pinned messages at the top of the chat</li>
+          <li>Voice messages, round video notes, photos, videos and files</li>
+          <li>No ads, no clutter</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. Calls -->
+    <div class="feature">
+      <div class="mock anim-box call-mock" aria-hidden="true">
+        <div class="call-top"><b>Design team</b><span class="call-time">04:12</span></div>
+        <div class="call-grid">
+          <div class="tile t1"><span class="av c-emma">E</span><small>Emma</small></div>
+          <div class="tile t2"><span class="av c-noah">N</span><small>Noah</small></div>
+          <div class="tile t3"><span class="av c-lucas">L</span><small>Lucas</small></div>
+          <div class="tile t4"><span class="av c-me">M</span><small>You</small></div>
+        </div>
+        <div class="call-btns">
+          <span><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3zM3 7h12v10H3z"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg></span>
+          <span class="end"><svg viewBox="0 0 24 24"><path d="M3 14c5-4 13-4 18 0l-2 3-3-1v-2c-2-1-6-1-8 0v2l-3 1z"/></svg></span>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Calls</span>
+        <h3>Voice and video calls — one-to-one or the whole group.</h3>
+        <p>Call from any chat. Group calls show who is speaking, and anyone can share their screen.</p>
+        <ul>
+          <li>Personal and group voice and video calls</li>
+          <li>Screen sharing on iPhone, Mac and web</li>
+          <li>Invite a guest to a group call with a link</li>
+          <li>Calls ring like normal phone calls on iPhone</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. Meetings -->
     <div class="feature flip">
       <div class="mock anim-box" aria-hidden="true">
         <div class="rec"><span class="dot"></span>REC <span class="time">12:48</span>
@@ -91,24 +158,47 @@
         <div class="line anim" style="animation-delay:1.2s"><span class="av sm c-noah">N</span><span><b style="color:#599EF2">Noah</b>Invite links are ready — should they expire after 7 days?</span></div>
         <div class="line anim" style="animation-delay:2.1s"><span class="av sm c-lucas">L</span><span><b style="color:#FAA640">Lucas</b>Seven days. I'll put it in the slides.</span></div>
         <div class="meeting-card anim" style="animation-delay:3s;margin-top:14px">
-          <div class="row"><span class="pdf">PDF</span><span>Meeting recording<span class="sub">Transcript · share as PDF</span></span></div>
+          <div class="row"><span class="pdf">✦</span><span>Meeting notes<span class="sub">Summary · 3 tasks · send to the board</span></span></div>
         </div>
       </div>
       <div>
-        <span class="tag">Meeting transcripts</span>
+        <span class="tag">Meeting notes</span>
         <h3>Record a sync. Know exactly who said what.</h3>
-        <p>The group owner taps record during a group call. Each phone records its own voice, so every line in the transcript belongs to the right person.</p>
+        <p>Record a group call and Lin writes the transcript, a short summary and the tasks — with owners and due dates.</p>
         <ul>
-          <li>Speech recognition runs on your iPhone</li>
-          <li>The transcript lands in the chat as a document</li>
-          <li>Share it as a PDF in one tap</li>
+          <li>Every line belongs to the right person</li>
+          <li>Summary and tasks right after the call</li>
+          <li>Send tasks to the group board in one tap</li>
           <li>Everyone in the call sees when recording is on</li>
         </ul>
       </div>
     </div>
 
-    <!-- 3. Board -->
+    <!-- 5. Notes -->
     <div class="feature">
+      <div class="mock anim-box" aria-hidden="true">
+        <div class="note-top"><span class="note-ic">▤</span><b>Release plan</b><span class="shared anim" style="animation-delay:3.2s">Open to the team</span></div>
+        <h4 class="note-h anim" style="animation-delay:.2s">Friday launch</h4>
+        <p class="note-p anim" style="animation-delay:.6s">What we ship and who does what.</p>
+        <div class="chk anim" style="animation-delay:1s"><i class="tick" style="animation-delay:1.6s"></i>Final onboarding screens</div>
+        <div class="chk anim" style="animation-delay:1.3s"><i class="tick" style="animation-delay:2.2s"></i>Invite links expire after 7 days</div>
+        <div class="chk anim" style="animation-delay:1.6s"><i></i>Release slides <span class="mention">@Lucas</span></div>
+        <div class="cursor anim" style="animation-delay:2.6s"><span class="av sm c-emma">E</span>Emma is editing</div>
+      </div>
+      <div>
+        <span class="tag">Notes</span>
+        <h3>Docs that live next to the chat.</h3>
+        <p>Write plans, specs and meeting notes together. Share a note with the team, keep it private, or open it with a link.</p>
+        <ul>
+          <li>Headings, checklists, mentions</li>
+          <li>Open to the team, private, or by public link</li>
+          <li>Send a note into any chat as a card</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6. Board -->
+    <div class="feature flip">
       <div class="mock" aria-hidden="true">
         <div class="board">
           <div class="col"><h5><i style="background:#B3B8C2"></i>Backlog</h5>
@@ -132,54 +222,39 @@
         <p>Turn talk into work without leaving the chat. Lin moves cards for you.</p>
         <ul>
           <li>Backlog, in progress, review, done — or your own columns</li>
-          <li>Priorities, owners, due dates and checklists</li>
+          <li>Priorities, owners, due dates, checklists and comments</li>
           <li>Assign someone and the task moves to work by itself</li>
-          <li>Tick the last checklist item and it lands in Done</li>
+          <li>Track time and link related tasks</li>
         </ul>
       </div>
     </div>
 
-    <!-- 4. Agent -->
-    <div class="feature flip">
-      <div class="mock anim-box" aria-hidden="true">
-        <div class="agent-head"><span class="spark">✦</span>Assistant</div>
-        <div class="msgs" style="padding-top:0">
-          <div class="m me anim" style="animation-delay:.2s">What do I have tomorrow? Add a call with Noah after lunch.</div>
-        </div>
-        <div class="events anim" style="animation-delay:1.3s">
-          <div class="ev"><i style="background:#599EF2"></i><b>10:00</b>Team sync</div>
-          <div class="ev"><i style="background:#ED7389"></i><b>13:00</b>Lunch with Emma</div>
-          <div class="ev"><i style="background:#8C73F2"></i><b>14:30</b>Call with Noah</div>
-        </div>
-        <span class="done-chip anim" style="animation-delay:2.3s">✓ Added to your calendar</span>
-      </div>
-      <div>
-        <span class="tag">AI agent</span>
-        <h3>A personal agent that actually does things.</h3>
-        <p>Ask about your chats, groups and calendar. Ask it to schedule a meeting or create a task — and it does.</p>
-        <ul>
-          <li>Reads your iPhone calendar only when you ask</li>
-          <li>Creates events and tasks for you</li>
-          <li>Knows your groups and who is in them</li>
-          <li>Your own — nobody else sees your conversations with it</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- 5. News -->
+    <!-- 7. Analytics -->
     <div class="feature">
-      <div class="mock" aria-hidden="true">
-        <div class="chips"><span class="chip on">Tech</span><span class="chip">Business</span><span class="chip">Sport</span><span class="chip">Science</span></div>
-        <div class="feed"><div class="feed-inner" id="feed"></div></div>
+      <div class="mock anim-box" aria-hidden="true">
+        <div class="stat-tiles">
+          <div class="stile anim" style="animation-delay:.1s"><small>Done this week</small><b>24</b><span class="up">+18%</span></div>
+          <div class="stile anim" style="animation-delay:.3s"><small>In progress</small><b>9</b></div>
+          <div class="stile anim" style="animation-delay:.5s"><small>Overdue</small><b class="red">2</b></div>
+        </div>
+        <div class="bars-box anim" style="animation-delay:.7s">
+          <small>Completed per day</small>
+          <div class="bars"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:50%"></i></div>
+        </div>
+        <div class="load anim" style="animation-delay:1.2s">
+          <div><span class="av sm c-emma">E</span>Emma<span class="lb"><i style="--w:80%"></i></span></div>
+          <div><span class="av sm c-noah">N</span>Noah<span class="lb"><i style="--w:55%"></i></span></div>
+          <div><span class="av sm c-lucas">L</span>Lucas<span class="lb"><i style="--w:35%"></i></span></div>
+        </div>
       </div>
       <div>
-        <span class="tag">News</span>
-        <h3>News on your topics, right next to your chats.</h3>
-        <p>Pick the topics and sources you care about. Read the story, then share it with your group in a tap.</p>
+        <span class="tag">Analytics</span>
+        <h3>See how the team is doing — at a glance.</h3>
+        <p>Lin counts what gets done on the boards, so you don't have to build reports.</p>
         <ul>
-          <li>Topics and sources you choose</li>
-          <li>Fresh feed, no endless noise</li>
-          <li>Share any story to a chat</li>
+          <li>Done, in progress and overdue tasks</li>
+          <li>Progress by day and by person</li>
+          <li>Who is overloaded and who has room</li>
         </ul>
       </div>
     </div>
@@ -191,7 +266,7 @@
       <p class="section-lead">We built Lin to know as little about you as possible.</p>
       <div class="trust">
         <div><h4>No ads. No trackers.</h4><p>Lin has no advertising and no third-party analytics SDKs.</p></div>
-        <div><h4>Transcripts on your phone</h4><p>Meeting speech is turned into text by your iPhone's own speech recognition.</p></div>
+        <div><h4>Speech stays with us</h4><p>Meeting speech is turned into text on our own servers or right on your Mac — not by outside speech services.</p></div>
         <div><h4>Contacts stay yours</h4><p>To find friends we compare one-way hashes of e-mail addresses. Your address book is never uploaded.</p></div>
         <div><h4>Delete any time</h4><p>Delete your account right in the app — your profile and content go with it.</p></div>
       </div>
@@ -200,9 +275,9 @@
 
   <div class="wrap final">
     <img src="assets/icon-512.png" alt="Lin app icon">
-    <h2 class="section-title">Lin is coming to iPhone.</h2>
-    <p class="section-lead" style="margin:0 auto 28px">Questions, ideas or press? We'd love to hear from you.</p>
-    <a class="btn" href="support/">Contact us</a>
+    <h2 class="section-title">Lin is coming to iPhone and Mac.</h2>
+    <p class="section-lead" style="margin:0 auto 28px">Already on the web — sign up and start a chat today.</p>
+    <a class="btn" href="https://app.lingbo.chat/?signup">Open Lin on the web</a>
   </div>
 </main>
 
@@ -218,7 +293,7 @@
 </footer>
 
 <script>
-  // Waveform bars + news feed (built here to keep the HTML short).
+  // Waveform bars (built here to keep the HTML short).
   const wave = document.getElementById('wave');
   for (let i = 0; i < 38; i++) {
     const b = document.createElement('i');
@@ -230,15 +305,6 @@
   const vb = document.getElementById('vbars');
   const hs = [6,10,16,22,14,8,12,20,24,18,10,6,9,15,21,13,8,11,17,12,7,10,14,9,6,8];
   hs.forEach((h, i) => { const b = document.createElement('i'); b.style.height = h + 'px'; if (i < 9) b.className = 'on'; vb.appendChild(b); });
-  const stories = [
-    ['linear-gradient(135deg,#599EF2,#8C73F2)', 'New chips promise all-day battery for laptops', 'TechDaily · 12 min'],
-    ['linear-gradient(135deg,#FAA640,#ED7389)', 'Startups raise more in Q4 than all of last year', 'Business Wire · 40 min'],
-    ['linear-gradient(135deg,#22B35E,#599EF2)', 'Final match goes to extra time in a thriller', 'SportNow · 1 h'],
-    ['linear-gradient(135deg,#8C73F2,#1FB6D6)', 'Researchers map the ocean floor in new detail', 'Science Today · 2 h'],
-  ];
-  const feed = document.getElementById('feed');
-  const html = stories.map(s => `<div class="story"><div class="th" style="background:${s[0]}"></div><div><div class="tx">${s[1]}</div><div class="src">${s[2]}</div></div></div>`).join('');
-  feed.innerHTML = html + html;
 
   // Replay a mock's animation each time it scrolls into view.
   const io = new IntersectionObserver(entries => {
@@ -251,9 +317,9 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('.anim-box').forEach(el => io.observe(el));
 
-  // Hero: the cards from below (chats → meetings → board → agent), one after another.
+  // Hero: all cards from below (agent → chats → calls → meetings → notes → board → analytics), one after another.
   const phone = document.getElementById('heroPhone'), dots = document.getElementById('heroDots');
-  const slides = [...document.querySelectorAll('#features .feature .mock')].slice(0, 4).map((m, i) => {
+  const slides = [...document.querySelectorAll('#features .feature .mock')].map((m, i) => {
     const c = m.cloneNode(true);
     c.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     c.classList.add('slide');
@@ -267,7 +333,7 @@
     const prev = cur; cur = n;
     const [el, d] = slides[cur];
     el.classList.remove('out'); el.classList.add('on'); d.classList.add('on');
-    el.querySelectorAll('.anim, .m, .meeting-card').forEach(x => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
+    el.querySelectorAll('.anim, .m, .meeting-card, .tick').forEach(x => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
     if (prev >= 0) setTimeout(() => slides[prev][0].classList.remove('out'), 700);
   }
   if (slides.length) {
