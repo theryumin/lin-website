@@ -19,15 +19,16 @@
 
 <main class="doc">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 1, 2026</p>
+  <p class="updated">Last updated: December 8, 2026</p>
 
   <div class="box">
     <strong>The short version.</strong> We collect only what Lin needs to deliver your messages, calls and features.
     We don't sell your data, we don't show ads, and the app contains no third-party analytics or advertising SDKs.
-    Meeting speech is transcribed on your iPhone. You can delete your account from the app at any time.
+    Meeting speech is transcribed on our own servers or on your Mac. If you connect a Google account, Lin uses that data
+    only to run the features you turn on, never for ads and never to train AI models. You can delete your account from the app at any time.
   </div>
 
-  <p>This policy explains how the Lin mobile app and the website lingbo.chat (together, “Lin”) handle your information.
+  <p>This policy explains how the Lin apps for iPhone and Mac, the web app app.lingbo.chat and the website lingbo.chat (together, “Lin”) handle your information.
   Lin is operated by the developer named on Lin's App Store page (“we”, “us”). If you have a question, write to
   <a href="mailto:support@lingbo.chat">support@lingbo.chat</a>.</p>
 
@@ -36,6 +37,7 @@
   <h3>Account information</h3>
   <ul>
     <li><strong>Sign in with Apple:</strong> a unique Apple user identifier and, if you choose to share them, your name and e-mail address (which may be an Apple private relay address).</li>
+    <li><strong>Sign in with Google:</strong> your Google account ID, name, e-mail address and profile picture (basic profile only).</li>
     <li><strong>E-mail sign-in</strong> (where available): your e-mail address and a password, which is stored only as a secure hash.</li>
     <li><strong>Profile:</strong> your display name, username and profile photo, if you add them. Other Lin users can see your display name, username and photo.</li>
   </ul>
@@ -58,7 +60,8 @@
   <ul>
     <li>Only the owner of a group can start a recording during a group call, and every participant sees a recording indicator.</li>
     <li>Each participant's phone records only that participant's own microphone. The audio is uploaded to our servers and stored with the group.</li>
-    <li>Speech is turned into text on the participant's iPhone using Apple's on-device speech recognition. If on-device recognition is not available, the audio may be sent to our AI provider (OpenAI) to be transcribed.</li>
+    <li>Speech is turned into text on our own transcription server (it is not sent to third parties) or, in the Mac app, on the Mac itself. Voice messages are transcribed the same way, only when you tap “Transcribe”.</li>
+    <li>Meeting summaries and action items are generated from the transcript by our AI provider, OpenAI.</li>
     <li>The recording and transcript are visible to members of that group, who may also share the transcript as a PDF.</li>
   </ul>
 
@@ -66,6 +69,7 @@
   <ul>
     <li>When you use the assistant, your messages to it and the information it needs to answer (for example the names of your groups) are sent to our AI provider, OpenAI, to generate a reply.</li>
     <li><strong>Calendar:</strong> if you allow calendar access, the assistant reads or creates events in your iPhone calendar only when you ask it to. Calendar data is processed to answer your request and is not stored on our servers.</li>
+    <li>If you connect a Google account, the assistant can also use the Google services you turn on — see <a href="#google">Google user data</a> below.</li>
     <li>Under OpenAI's API terms, data sent through the API is not used to train their models.</li>
   </ul>
 
@@ -74,8 +78,30 @@
   and sends only these hashes to our server to find people who already use Lin. Your address book itself, names and phone numbers are never uploaded,
   and the hashes are not stored after matching.</p>
 
-  <h3>News</h3>
-  <p>We store the news topics and sources you choose so we can show you your feed.</p>
+  <h3 id="google">Google user data</h3>
+  <p>Connecting Google is optional. You connect it in <em>Settings → Connectors → Google</em>, choose which services to turn on,
+  and can turn each one off or disconnect at any time. Depending on what you turn on, Lin requests these permissions:</p>
+  <ul>
+    <li><strong>Google Calendar</strong> (<code>calendar.events</code>): to show your upcoming events to you and to create, move or delete events when you ask the assistant to.</li>
+    <li><strong>Google Contacts</strong> (<code>contacts.readonly</code>): to find the e-mail address of a person you name when you ask the assistant to write to them or invite them.</li>
+    <li><strong>Gmail — read</strong> (<code>gmail.readonly</code>): to search and read your e-mails when you ask the assistant (for example “what was that payment e-mail about?”), and to show you the result.</li>
+    <li><strong>Gmail — send</strong> (<code>gmail.send</code>): to send an e-mail or reply that the assistant drafted — only after you review it and tap “Send”. Lin never sends e-mail by itself.</li>
+    <li><strong>Google Drive</strong> (<code>drive.readonly</code>): to search your Drive files and read the text of a document when you ask the assistant about it. Lin never changes or deletes your files.</li>
+  </ul>
+  <p><strong>How we handle it.</strong></p>
+  <ul>
+    <li>Google data is read only when you ask the assistant something that needs it. Lin does not scan your mailbox, Drive or calendar in the background.</li>
+    <li>To answer you, the relevant part (for example the text of the e-mails that match your search) is sent to our AI provider, OpenAI, through its API.
+      Under OpenAI's API terms this data is not used to train their models, and it is processed only to produce the answer for you.</li>
+    <li>We do not store your e-mails, files, contacts or calendar events on our servers. The assistant's conversation is kept on your device.
+      The only exception is something you explicitly ask the assistant to remember (“remember …”), which you can see and delete in Settings.</li>
+    <li>We store your Google access tokens on our server, encrypted (AES-256-GCM), only to call Google on your behalf. Disconnecting Google, or deleting your Lin account, deletes them and revokes Lin's access.</li>
+    <li>No person at Lin reads your Google data, except with your explicit permission for a specific support request, when needed for security purposes, or when required by law.</li>
+    <li>We never sell Google user data, never use it for advertising, and never use it to develop, improve or train generalized AI or machine-learning models.</li>
+  </ul>
+  <p>Lin's use and transfer of information received from Google APIs to any other app will adhere to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  <p>You can also remove Lin's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 
   <h3>Device and technical information</h3>
   <ul>
@@ -90,7 +116,7 @@
 
   <h2>2. How we use information</h2>
   <ul>
-    <li>To provide Lin: create your account, deliver messages and calls, sync your chats, run group task boards, meeting transcripts, the assistant and the news feed.</li>
+    <li>To provide Lin: create your account, deliver messages and calls, sync your chats, run group task boards, notes, meeting transcripts and the assistant.</li>
     <li>To send you notifications you have allowed.</li>
     <li>To keep Lin safe: prevent spam and abuse, act on reports, enforce our <a href="../terms/">Terms of Use</a>.</li>
     <li>To fix problems and improve the service.</li>
@@ -105,7 +131,8 @@
       <ul>
         <li>our server hosting provider (stores data and runs our servers);</li>
         <li>Apple (Sign in with Apple, push notifications);</li>
-        <li>OpenAI (AI assistant replies and, as a fallback, meeting transcription).</li>
+        <li>Google (Sign in with Google, and the Google services you connect);</li>
+        <li>OpenAI (AI assistant replies and meeting summaries).</li>
       </ul>
     </li>
     <li><strong>Legal reasons</strong> — if required by law, or to protect the rights, safety and property of our users, the public or us.</li>
@@ -118,13 +145,14 @@
     <li>Account and profile information: until you delete your account.</li>
     <li>Messages and media: until you or the other participants delete them, or your account is deleted.</li>
     <li>Meeting recordings and transcripts: as long as the group keeps them, or until your account is deleted.</li>
+    <li>Google access tokens: until you disconnect Google or delete your account. Your Google e-mails, files, contacts and events are not stored.</li>
     <li>Server logs: for a limited period needed for security and troubleshooting.</li>
   </ul>
 
   <h2 id="5-deleting-your-account">5. Deleting your account</h2>
   <p>You can delete your account in the app: <em>Settings → Delete Account</em>. This deletes your Lin profile and photo,
   your one-to-one chats, the messages, reactions, media and meeting recordings you sent, your group memberships, your tasks assignments,
-  your news preferences and your device tokens. Messages other people sent you in groups remain with those groups.</p>
+  your connected Google account and its access tokens, and your device tokens. Messages other people sent you in groups remain with those groups.</p>
   <p>Your Lin sign-in may also be used by other services we operate. If you want that sign-in removed as well, e-mail
   <a href="mailto:support@lingbo.chat">support@lingbo.chat</a> from the address on your account and we will delete it within 30 days.</p>
 
