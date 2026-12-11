@@ -83,7 +83,6 @@
   and can turn each one off or disconnect at any time. Depending on what you turn on, Lin requests these permissions:</p>
   <ul>
     <li><strong>Google Calendar</strong> (<code>calendar.events</code>): to show your upcoming events to you and to create, move or delete events when you ask the assistant to.</li>
-    <li><strong>Google Contacts</strong> (<code>contacts.readonly</code>, <code>contacts.other.readonly</code> — your contacts and the “Other contacts” Gmail saves automatically): to find the e-mail address of a person you name when you ask the assistant to write to them or invite them.</li>
     <li><strong>Gmail — read</strong> (<code>gmail.readonly</code>, currently available only to a limited group of invited testers): to search and read your e-mails when you ask the assistant (for example “what was that payment e-mail about?”), and to show you the result.</li>
     <li><strong>Gmail — send</strong> (<code>gmail.send</code>): to send an e-mail or reply that the assistant drafted — only after you review it and tap “Send”. Lin never sends e-mail by itself.</li>
     <li><strong>Google Drive</strong> (<code>drive.readonly</code>, currently available only to a limited group of invited testers): to search your Drive files and read the text of a document when you ask the assistant about it. Lin never changes or deletes your files.</li>
@@ -93,7 +92,7 @@
     <li>Google data is read only when you ask the assistant something that needs it. Lin does not scan your mailbox, Drive or calendar in the background.</li>
     <li>To answer you, the relevant part (for example the text of the e-mails that match your search) is sent to our AI provider, OpenAI, through its API.
       Under OpenAI's API terms this data is not used to train their models, and it is processed only to produce the answer for you.</li>
-    <li>We do not store your e-mails, files, contacts or calendar events on our servers. The assistant's conversation is kept on your device.
+    <li>We do not store your e-mails, files or calendar events on our servers. The assistant's conversation is kept on your device.
       The only exception is something you explicitly ask the assistant to remember (“remember …”), which you can see and delete in Settings.</li>
     <li>We store your Google access tokens on our server, encrypted (AES-256-GCM), only to call Google on your behalf. Disconnecting Google, or deleting your Lin account, deletes them and revokes Lin's access.</li>
     <li>No person at Lin reads your Google data, except with your explicit permission for a specific support request, when needed for security purposes, or when required by law.</li>
@@ -145,7 +144,7 @@
     <li>Account and profile information: until you delete your account.</li>
     <li>Messages and media: until you or the other participants delete them, or your account is deleted.</li>
     <li>Meeting recordings and transcripts: as long as the group keeps them, or until your account is deleted.</li>
-    <li>Google access tokens: until you disconnect Google or delete your account. Your Google e-mails, files, contacts and events are not stored.</li>
+    <li>Google access tokens: until you disconnect Google or delete your account. Your Google e-mails, files and events are not stored.</li>
     <li>Server logs: for a limited period needed for security and troubleshooting.</li>
   </ul>
 
