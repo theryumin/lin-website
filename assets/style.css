@@ -330,3 +330,12 @@ nav.top .links .nav-btn:hover { opacity: .9; }
 .load .lb i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--green); animation: fill 1s 1.4s ease forwards; }
 @keyframes fill { to { width: var(--w); } }
 .hero-mocks .slide { overflow: hidden; }
+
+/* Hero 2026-12-11 (user): bigger cards, nothing cut off, text in the middle of the card. */
+@media (min-width: 920px) {
+  .hero { grid-template-columns: 1fr 540px; gap: 56px; align-items: center; }
+  .hero-mocks { width: 540px; height: 600px; }
+  .hero-mocks .slide { height: 560px; }
+  .hero-mocks .slide .mock { height: 560px; }
+  .hero > div:first-child { padding-bottom: 40px; }
+}
