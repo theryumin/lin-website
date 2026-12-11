@@ -331,11 +331,9 @@ nav.top .links .nav-btn:hover { opacity: .9; }
 @keyframes fill { to { width: var(--w); } }
 .hero-mocks .slide { overflow: hidden; }
 
-/* Hero 2026-12-11 (user): bigger cards, nothing cut off, text in the middle of the card. */
-@media (min-width: 920px) {
-  .hero { grid-template-columns: 1fr 540px; gap: 56px; align-items: center; }
-  .hero-mocks { width: 540px; height: 600px; }
-  .hero-mocks .slide { height: 560px; }
-  .hero-mocks .slide .mock { height: 560px; }
-  .hero > div:first-child { padding-bottom: 40px; }
-}
+/* Hero 2026-12-11 (user): no cards in the hero, only the text, centered. */
+.hero-mocks { display: none !important; }
+.hero, .hero { grid-template-columns: 1fr !important; justify-items: center; text-align: center; min-height: calc(100vh - 160px); align-content: center; }
+.hero > div:first-child { max-width: 820px; margin: 0 auto; }
+.hero .stores, .hero .cta, .hero .btns, .hero .buttons { justify-content: center; }
+.hero .lead { margin-left: auto; margin-right: auto; }
