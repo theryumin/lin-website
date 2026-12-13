@@ -31,13 +31,9 @@
       <h1>Chats that <em>get things done.</em></h1>
       <p class="lead">Lin is a calm messenger for friends and teams. Chats, threads and calls — plus a personal AI agent, meeting notes, docs, a task board in every group and team analytics.</p>
       <div class="cta">
-        <a class="btn" href="https://apps.apple.com/app/lin-ai-chats-calls-tasks/id6841532501" target="_blank" rel="noopener" aria-label="Download on the App Store">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.62c-.02-2.36 1.93-3.5 2.02-3.55-1.1-1.61-2.82-1.83-3.43-1.85-1.46-.15-2.85.86-3.59.86-.74 0-1.88-.84-3.09-.82-1.59.02-3.06.93-3.88 2.35-1.65 2.87-.42 7.12 1.19 9.45.79 1.14 1.72 2.42 2.95 2.37 1.18-.05 1.63-.77 3.06-.77 1.43 0 1.83.77 3.08.74 1.27-.02 2.08-1.16 2.86-2.31.9-1.32 1.27-2.6 1.29-2.67-.03-.01-2.47-.95-2.5-3.77zM14.02 5.69c.65-.79 1.09-1.89.97-2.99-.94.04-2.08.63-2.75 1.42-.6.7-1.13 1.82-.99 2.9 1.05.08 2.12-.53 2.77-1.33z"/></svg>
-          <span class="two"><span class="soon">Download on the</span>App Store</span>
+        <a class="btn" href="https://apps.apple.com/app/lin-ai-chats-calls-tasks/id6841532501" target="_blank" rel="noopener" aria-label="Download on the App Store">Download on the App Store
         </a>
-        <a class="btn" href="#features" aria-label="Mac App Store — coming soon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4zM6 6v7h12V6zM2 16.5h20l-.6 1.8a1.5 1.5 0 0 1-1.42 1.02H4.02A1.5 1.5 0 0 1 2.6 18.3z"/></svg>
-          <span class="two"><span class="soon">Coming soon for</span>Mac</span>
+        <a class="btn" href="#features" aria-label="Mac App Store — coming soon">Mac — coming soon
         </a>
       </div>
     </div>
@@ -353,14 +349,18 @@
     show(0);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => show((cur + 1) % slides.length), 6500);
   }
-  // Blocks appear as you scroll to them (2026-12-13).
+  // Blocks appear as you scroll to them, with a short delay (2026-12-13).
   const rv = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('#features .feature, main section .section-title, main section .section-lead, .trust > div, .final').forEach((el, i, all) => {
+  }, { threshold: 0.25, rootMargin: '0px 0px -12% 0px' });
+  // Hero: title, text, buttons, phone come in one after another after load.
+  const heroEls = document.querySelectorAll('.hero h1, .hero .lead, .hero .cta, .hero-mocks');
+  heroEls.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (0.3 + i * 0.18) + 's'; });
+  window.addEventListener('load', () => requestAnimationFrame(() => heroEls.forEach(el => el.classList.add('in'))));
+  document.querySelectorAll('#features .feature, main section .section-title, main section .section-lead, .trust > div, .final').forEach(el => {
     el.classList.add('reveal');
     const sib = el.parentElement && el.parentElement.classList.contains('trust') ? [...el.parentElement.children].indexOf(el) : 0;
-    el.style.transitionDelay = (sib * 0.08) + 's';
+    el.style.transitionDelay = (0.2 + sib * 0.12) + 's';
     rv.observe(el);
   });
 </script>
