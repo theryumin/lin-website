@@ -1,30 +1,30 @@
-// Cookie notice (2026-12-16): centered popup; styles inside (no dependence on a cached style.css).
-// Lin uses only strictly necessary / functional storage; the choice is kept in localStorage («lin.cookieNotice»).
+// Cookie notice (2026-12-16): slim bar along the bottom edge, like most sites.
+// Styles inside (no dependence on a cached style.css). Choice kept in localStorage («lin.cookieNotice»).
 (function () {
   var KEY = 'lin.cookieNotice';
   try { if (localStorage.getItem(KEY) === '1') return; } catch (e) { return; }
   var base = (document.currentScript && document.currentScript.getAttribute('data-base')) || '';
   var css = document.createElement('style');
   css.textContent =
-    '.lin-ck-bg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:20px;' +
-    'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}' +
-    '.lin-ck{width:100%;max-width:420px;background:#fff;color:#111;border-radius:28px;padding:28px 24px 22px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25)}' +
-    '.lin-ck h3{margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-.01em}' +
-    '.lin-ck p{margin:0 0 20px;font-size:15px;line-height:1.5;color:#55555c}' +
-    '.lin-ck a{color:#111;text-decoration:underline}' +
-    '.lin-ck button{display:block;width:100%;height:52px;border:0;border-radius:999px;background:#111;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}' +
-    '@media (prefers-color-scheme:dark){.lin-ck{background:#1E1E21;color:#F4F4F6}.lin-ck p{color:#A0A0AA}.lin-ck a{color:#F4F4F6}.lin-ck button{background:#F4F4F6;color:#111}}';
+    '.lin-ck-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);' +
+    'border-top:1px solid rgba(0,0,0,.08);box-shadow:0 -6px 24px rgba(0,0,0,.06);' +
+    'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111}' +
+    '.lin-ck-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px 24px calc(14px + env(safe-area-inset-bottom))}' +
+    '.lin-ck-in p{margin:0;flex:1;font-size:14px;line-height:1.45;color:#55555c}' +
+    '.lin-ck-in a{color:#111;text-decoration:underline;text-underline-offset:2px}' +
+    '.lin-ck-in button{flex:none;height:40px;padding:0 22px;border:0;border-radius:999px;background:#111;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
+    '@media (max-width:640px){.lin-ck-in{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}.lin-ck-in button{height:44px}}' +
+    '@media (prefers-color-scheme:dark){.lin-ck-bar{background:rgba(30,30,33,.96);border-top-color:rgba(255,255,255,.08);color:#F4F4F6}.lin-ck-in p{color:#A0A0AA}.lin-ck-in a{color:#F4F4F6}.lin-ck-in button{background:#F4F4F6;color:#111}}';
   document.head.appendChild(css);
-  var bg = document.createElement('div');
-  bg.className = 'lin-ck-bg';
-  bg.innerHTML = '<div class="lin-ck" role="dialog" aria-modal="true" aria-labelledby="lin-ck-t">' +
-    '<h3 id="lin-ck-t">Cookies</h3>' +
-    '<p>Lin uses only strictly necessary browser storage to make the site and the web app work. No advertising or tracking cookies. ' +
-    'Details in our <a href="' + base + 'cookies/">Cookie Policy</a>.</p>' +
-    '<button type="button">OK</button></div>';
-  bg.querySelector('button').addEventListener('click', function () {
+  var bar = document.createElement('div');
+  bar.className = 'lin-ck-bar';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Cookie notice');
+  bar.innerHTML = '<div class="lin-ck-in"><p>We use only strictly necessary cookies and browser storage to make Lin work — no advertising or tracking. ' +
+    'See our <a href="' + base + 'cookies/">Cookie Policy</a>.</p><button type="button">Got it</button></div>';
+  bar.querySelector('button').addEventListener('click', function () {
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    bg.remove();
+    bar.remove();
   });
-  document.body.appendChild(bg);
+  document.body.appendChild(bar);
 })();
