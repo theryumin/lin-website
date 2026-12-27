@@ -20,6 +20,8 @@
   <div class="wrap">
     <a class="brand" href="./"><img class="light-mark" src="assets/mark-dark.png" alt=""><img class="dark-mark" src="assets/mark-white.png" alt="">Lin<span class="tagline">Gather · Build · Operate</span></a>
     <div class="links">
+      <a class="hide-sm" href="https://apps.apple.com/app/lin-ai-chats-calls-tasks/id6841532501" target="_blank" rel="noopener">iPhone</a>
+      <a class="hide-sm" href="https://github.com/theryumin/lin-website/releases/latest/download/Lin.dmg">Mac</a>
       <a class="nav-btn" href="https://app.lingbo.chat/">Log in</a>
     </div>
   </div>
@@ -30,11 +32,13 @@
     <div>
       <h1>Chats that <em>get things done.</em></h1>
       <p class="lead">Lin is a calm messenger for friends and teams. Chats, threads and calls — plus a personal AI agent, meeting notes, docs, a task board in every group and team analytics.</p>
-      <div class="cta">
-        <a class="btn" href="https://apps.apple.com/app/lin-ai-chats-calls-tasks/id6841532501" target="_blank" rel="noopener" aria-label="Download on the App Store">Download on the App Store
-        </a>
-        <a class="btn" href="https://github.com/theryumin/lin-website/releases/latest/download/Lin.dmg" aria-label="Download for Mac">Download for Mac
-        </a>
+      <!-- 2026-12-27 (user): like Google Meet — start / join a meeting; downloads moved to the header and the bottom. -->
+      <div class="meet">
+        <a class="meet-new" href="https://app.lingbo.chat/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>New meeting</a>
+        <form class="meet-join" id="meetJoin">
+          <input id="meetCode" type="text" inputmode="url" autocomplete="off" placeholder="Paste a meeting link" aria-label="Meeting link">
+          <button type="submit" id="meetGo" disabled>Join</button>
+        </form>
       </div>
     </div>
 
@@ -286,7 +290,11 @@
     <img src="assets/icon-512.png" alt="Lin app icon">
     <h2 class="section-title">Lin is on iPhone, Mac and the web.</h2>
     <p class="section-lead" style="margin:0 auto 28px">Already on the web — sign up and start a chat today.</p>
-    <a class="btn" href="https://app.lingbo.chat/?signup">Open Lin on the web</a>
+    <div class="cta">
+      <a class="btn" href="https://apps.apple.com/app/lin-ai-chats-calls-tasks/id6841532501" target="_blank" rel="noopener" aria-label="Download on the App Store">Download on the App Store</a>
+      <a class="btn" href="https://github.com/theryumin/lin-website/releases/latest/download/Lin.dmg" aria-label="Download for Mac">Download for Mac</a>
+      <a class="btn" href="https://app.lingbo.chat/?signup">Open Lin on the web</a>
+    </div>
   </div>
 </main>
 
@@ -365,5 +373,17 @@
   });
 </script>
 <script src="assets/cookies.js?v=3" data-base=""></script>
+<script>
+/* Join a meeting by its link (app.lingbo.chat/j/<token>) or by the bare code. */
+(function () {
+  var f = document.getElementById('meetJoin'), inp = document.getElementById('meetCode'), go = document.getElementById('meetGo');
+  function target() {
+    var v = inp.value.trim(), m = v.match(/\/j\/([A-Za-z0-9_-]{16,64})/) || v.match(/^([A-Za-z0-9_-]{16,64})$/);
+    return m ? 'https://app.lingbo.chat/j/' + m[1] : null;
+  }
+  inp.addEventListener('input', function () { go.disabled = !inp.value.trim(); f.classList.remove('bad'); });
+  f.addEventListener('submit', function (e) { e.preventDefault(); var t = target(); if (t) location.href = t; else f.classList.add('bad'); });
+})();
+</script>
 </body>
 </html>

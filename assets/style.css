@@ -354,3 +354,22 @@ nav.top .links .nav-btn:hover { opacity: .9; }
 .cookie-note a { color: inherit; text-decoration: underline; }
 .cookie-note button { flex: none; height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--text); background: var(--text); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
 @media (max-width: 520px) { .cookie-note { flex-direction: column; align-items: stretch; } }
+
+/* 2026-12-27 (user): hero = start / join a meeting like Google Meet; downloads in the header and at the bottom. */
+.meet { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+.meet-new { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; transition: opacity .2s; }
+.meet-new:hover { opacity: .9; }
+.meet-new svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.meet-join { display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 6px 0 20px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); transition: border-color .2s; }
+.meet-join:focus-within { border-color: var(--accent); }
+.meet-join.bad { border-color: #E5484D; }
+.meet-join input { border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; width: 220px; min-width: 0; }
+.meet-join input::placeholder { color: var(--muted); }
+.meet-join button { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 16px; font-weight: 600; padding: 0 14px; height: 40px; border-radius: 999px; cursor: pointer; }
+.meet-join button:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.final .cta { justify-content: center; }
+@media (max-width: 560px) {
+  .meet { flex-direction: column; align-items: stretch; width: 100%; }
+  .meet-new { justify-content: center; }
+  .meet-join input { width: 100%; flex: 1; }
+}
